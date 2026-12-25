@@ -149,7 +149,10 @@ class Volver(Base):
         S.deshacer()
         self.assertEqual(self.t.d["ext/ibank/0/ch/0/trim"], 10)
         S.guardar_preset_tarjeta("mío")
-        self.assertEqual(self.t.presets[1001]["Preset"], {"ext/ibank/0/ch/0/trim": "10", "mix/main/0/matrix/fader": "1"})
+        p = self.t.presets[1001]
+        self.assertEqual((p["PresetName"], p["EncodingVersion"]), ("mío", "1"))
+        self.assertEqual((p["Preset"]["ext/ibank/0/ch/0/trim"], p["Preset"]["mix/chan/0/matrix/pan"]), ("10", "0"))
+        self.assertFalse([k for k in p["Preset"] if k.startswith(("avb/", "host/")) or not reglas.escribible(k)])
         with self.assertRaises(ValueError):
             S.borrar_preset_tarjeta(1, confirmado=True)
         self.assertFalse(S.borrar_preset_tarjeta(1000)["borrado"])

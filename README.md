@@ -4,7 +4,8 @@ Servidor MCP para ver y controlar una tarjeta de sonido MOTU conversando con Cla
 40», «¿qué está llegando a la salida Main?», «deja todo como estaba».
 
 Usa la misma API web de la página de control de MOTU (`http://localhost:1280`). No graba ni
-reproduce audio. No es un producto de MOTU ni tiene relación con la empresa.
+reproduce audio. No es un producto de MOTU ni tiene relación con la empresa. La API está documentada
+por MOTU en [MOTU AVB Datastore API](https://cdn-data.motu.com/downloads/audio/AVB/avb_osc_api.pdf).
 
 ## Qué hace
 
@@ -17,9 +18,8 @@ reproduce audio. No es un producto de MOTU ni tiene relación con la empresa.
   preset dentro de la tarjeta.
 
 ¿Configuración o preset? La configuración del computador guarda todo lo que este servidor puede
-escribir. El preset vive en la tarjeta y se puede cargar sin computador, pero lleva solo lo que MOTU
-pone en los suyos: quedan fuera la frecuencia, el reloj, el búfer, el modo óptico, el código de
-tiempo, el talkback y el paneo de los envíos.
+escribir. El preset vive en la tarjeta y se puede cargar sin computador; lleva lo mismo, salvo la
+frecuencia, el reloj y el búfer.
 
 48V, subir volúmenes de salida, el ruteo y la frecuencia piden confirmación. No toca la clave, el
 firmware, el nombre de red ni las conexiones AVB.

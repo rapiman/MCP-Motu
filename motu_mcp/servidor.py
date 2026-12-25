@@ -303,9 +303,8 @@ def cargar_preset_tarjeta(numero: int, confirmado: bool = False, tarjeta: str = 
 
 def guardar_preset_tarjeta(nombre: str, tarjeta: str = "") -> dict:
     """Guarda el estado actual como preset dentro de la tarjeta, para cargarlo también desde su panel
-    o sin computador. Lleva lo mismo que los presets de MOTU: ruteo, mezcla, ganancias, 48V, volúmenes y
-    nombres. No guarda frecuencia, reloj, búfer, modo óptico, código de tiempo (SMPTE/LTC), talkback ni el paneo de
-    los envíos: para volver exactamente a un estado, usar guardar_configuracion."""
+    o sin computador. Lleva más que los presets de MOTU: todo lo que este servidor puede escribir, salvo
+    frecuencia, reloj y búfer, que al cargarlo podrían cortar el audio."""
     motu, _ = _abrir(tarjeta)
     ds = motu.leer()
     hay = _presets(ds)
@@ -316,11 +315,13 @@ def guardar_preset_tarjeta(nombre: str, tarjeta: str = "") -> dict:
         raise ValueError(f"ya hay un preset «{n}» en la tarjeta")
     if not hay:
         raise ValueError("esta tarjeta no muestra presets completos: usar guardar_configuracion")
-    modelo = motu.preset_leer(min(hay))             # uno de fábrica: dice qué rutas lleva y en qué formato
-    contenido = {**modelo, "PresetName": n,
-                 "Preset": {k: _como_texto(ds[k]) for k in modelo["Preset"] if k in ds}}
+    # El sobre (formato, modelo) sale de uno de fábrica. La tarjeta aplica también las rutas que MOTU no
+    # pone en los suyos [comprobado en una UltraLite AVB, firmware 1.4.7].
+    contenido = {**motu.preset_leer(min(hay)), "PresetName": n,
+                 "Preset": {k: _como_texto(v) for k, v in respaldo.foto(ds).items()
+                            if not k.startswith(("avb/", "host/"))}}
     return {"numero": motu.preset_crear(contenido), "nombre": n, "valores": len(contenido["Preset"]),
-            "no_guarda": "frecuencia, reloj, búfer, modo óptico, código de tiempo, talkback y paneo de los envíos"}
+            "no_guarda": "frecuencia, reloj y búfer"}
 
 
 def _como_texto(v):
