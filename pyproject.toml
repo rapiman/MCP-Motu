@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-motu"
+version = "0.1.0"
+description = "Servidor MCP para ver y controlar tarjetas de sonido MOTU por su API web"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["mcp"]
+license = {text = "AGPL-3.0-or-later"}
+authors = [{name = "rapiman"}]
+keywords = ["motu", "mcp", "audio", "avb"]
+
+[project.scripts]
+mcp-motu = "motu_mcp.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["motu_mcp*"]

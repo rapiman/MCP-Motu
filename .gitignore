@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.witral/
+# datos de la tarjeta de cada persona: nunca al repositorio
+datos/
+.mcp-motu/
+configuraciones/
+puntos/
+historial.jsonl
+estado.json
+*.motuavbpreset
+*.bak
