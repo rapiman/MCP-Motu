@@ -303,7 +303,9 @@ def cargar_preset_tarjeta(numero: int, confirmado: bool = False, tarjeta: str = 
 
 def guardar_preset_tarjeta(nombre: str, tarjeta: str = "") -> dict:
     """Guarda el estado actual como preset dentro de la tarjeta, para cargarlo también desde su panel
-    o sin computador. Incluye lo que MOTU pone en sus presets: ruteo, mezcla, ganancias y nombres."""
+    o sin computador. Lleva lo mismo que los presets de MOTU: ruteo, mezcla, ganancias, 48V, volúmenes y
+    nombres. No guarda frecuencia, reloj, búfer, modo óptico, código de tiempo (SMPTE/LTC), talkback ni el paneo de
+    los envíos: para volver exactamente a un estado, usar guardar_configuracion."""
     motu, _ = _abrir(tarjeta)
     ds = motu.leer()
     hay = _presets(ds)
@@ -317,7 +319,8 @@ def guardar_preset_tarjeta(nombre: str, tarjeta: str = "") -> dict:
     modelo = motu.preset_leer(min(hay))             # uno de fábrica: dice qué rutas lleva y en qué formato
     contenido = {**modelo, "PresetName": n,
                  "Preset": {k: _como_texto(ds[k]) for k in modelo["Preset"] if k in ds}}
-    return {"numero": motu.preset_crear(contenido), "nombre": n, "valores": len(contenido["Preset"])}
+    return {"numero": motu.preset_crear(contenido), "nombre": n, "valores": len(contenido["Preset"]),
+            "no_guarda": "frecuencia, reloj, búfer, modo óptico, código de tiempo, talkback y paneo de los envíos"}
 
 
 def _como_texto(v):

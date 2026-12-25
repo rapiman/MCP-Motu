@@ -16,6 +16,11 @@ reproduce audio. No es un producto de MOTU ni tiene relación con la empresa.
 - **Configuraciones**: guardar y recuperar el estado completo con un nombre, en el computador o como
   preset dentro de la tarjeta.
 
+¿Configuración o preset? La configuración del computador guarda todo lo que este servidor puede
+escribir. El preset vive en la tarjeta y se puede cargar sin computador, pero lleva solo lo que MOTU
+pone en los suyos: quedan fuera la frecuencia, el reloj, el búfer, el modo óptico, el código de
+tiempo, el talkback y el paneo de los envíos.
+
 48V, subir volúmenes de salida, el ruteo y la frecuencia piden confirmación. No toca la clave, el
 firmware, el nombre de red ni las conexiones AVB.
 
