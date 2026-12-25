@@ -63,4 +63,4 @@ Usan una tarjeta simulada con datos inventados.
 
 ## Licencia
 
-Copyright (C) 2026 rapiman. AGPL-3.0 o posterior; ver [LICENSE](LICENSE).
+Copyright (C) 2026 Juan Pablo Rapiman Risco. AGPL-3.0 o posterior; ver [LICENSE](LICENSE).
